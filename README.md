@@ -1,5 +1,7 @@
 # EPWork3 Suite MCP 统一接入资源包（EPWork.Host + EPWork.Designer）
 
+> 官方 MCP 配置与提示词仓库：https://github.com/Mzz-Major/epwork3-mcp
+
 本目录为 **EPWork3 Suite（集成独立视觉引擎 `EPWork.Vision.exe`）** 与 **EPWork.Designer 触摸屏界面编辑器** 合并后的统一 MCP 客户端配置与提示词资源包。  
 两个软件均内置纯用户态 **`TcpListener`** 实现的标准 **Streamable HTTP JSON-RPC 2.0**（`2025-03-26`）服务端，固定监听 **`0.0.0.0`**（支持本机与局域网跨机直连；提供「自动允许远程调试」开关，默认开启，关闭后非本机远程 IP 接入或切换 IP 需经现场弹窗确认），无需管理员权限、无独立桥接进程。
 

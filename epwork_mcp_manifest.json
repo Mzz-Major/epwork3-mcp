@@ -1,6 +1,7 @@
 {
   "name": "epwork3-mcp",
   "version": "3.0.0",
+  "repository": "https://github.com/Mzz-Major/epwork3-mcp",
   "protocolVersion": "2025-03-26",
   "transport": "streamable-http",
   "httpImplementation": "user-mode-tcplistener-lan-and-loopback",

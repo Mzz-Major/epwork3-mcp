@@ -1,0 +1,123 @@
+{
+  "name": "epwork3-mcp",
+  "version": "3.0.0",
+  "protocolVersion": "2025-03-26",
+  "transport": "streamable-http",
+  "httpImplementation": "user-mode-tcplistener-lan-and-loopback",
+  "features": [
+    "independent-vision-daemon-21-nodes",
+    "nine-point-calibration-and-batch-world-coords",
+    "parallel-join-all-and-join-any",
+    "offline-rapidocr-zxing-opencv-mvs"
+  ],
+  "servers": {
+    "epwork": {
+      "application": "EPWork.Host.exe",
+      "defaultEndpoint": "http://127.0.0.1:18080/mcp",
+      "healthEndpoint": "http://127.0.0.1:18080/health",
+      "backupDirectory": "System/backup/mcp",
+      "policy": {
+        "allowParameterSaveWithAutoBackup": true,
+        "backupUnsavedMemoryBeforeSave": true,
+        "deniedScopes": [
+          "vendor_software_info",
+          "vendor_private_params",
+          "manufacturer_raw_json",
+          "operator_security_accounts",
+          "servo_axes_and_servo_move",
+          "direct_physical_motion_or_machine_start"
+        ]
+      },
+      "toolCategories": {
+        "overviewAndModels": [
+          "get_machine_overview",
+          "update_machine_settings",
+          "switch_model",
+          "create_model",
+          "upsert_hmi_views",
+          "launch_designer"
+        ],
+        "ioAndSoftDevices": [
+          "get_io_and_tags",
+          "read_soft_devices",
+          "upsert_tags",
+          "upsert_device_comments",
+          "upsert_device_initial_values"
+        ],
+        "cylindersStationsScripts": [
+          "list_cylinders",
+          "upsert_cylinder",
+          "delete_cylinder",
+          "list_stations",
+          "upsert_station",
+          "list_scripts",
+          "upsert_script"
+        ],
+        "pluginsRecipesPersistence": [
+          "list_plugins",
+          "upsert_plugin_instance",
+          "get_recipes_and_persistence",
+          "upsert_process_step_schema",
+          "upsert_database_and_profile",
+          "sync_database_schema",
+          "delete_database_or_profile",
+          "query_data_profile"
+        ],
+        "flows": [
+          "list_flows",
+          "read_flow",
+          "write_flow",
+          "analyze_flow"
+        ],
+        "blackboxAndDiagnostics": [
+          "read_blackbox",
+          "read_diagnostics"
+        ],
+        "visionReadOnly": [
+          "list_vision_assets",
+          "read_vision_image"
+        ],
+        "backups": [
+          "list_mcp_backups",
+          "restore_mcp_backup"
+        ]
+      }
+    },
+    "epdesigner": {
+      "application": "EPWork.Designer.exe",
+      "defaultEndpoint": "http://127.0.0.1:18081/mcp",
+      "healthEndpoint": "http://127.0.0.1:18081/health",
+      "backupDirectory": "backup/mcp",
+      "policy": {
+        "allowEpdEditAndSaveWithAutoBackup": true,
+        "backupBeforeOverwrite": true,
+        "localLoopbackOnly": false,
+        "remoteApprovalGate": true
+      },
+      "toolCategories": {
+        "overviewAndCatalog": [
+          "get_project_overview",
+          "list_widget_catalog",
+          "update_project_settings"
+        ],
+        "epworkModelBinding": [
+          "list_linked_model_tags",
+          "link_epwork_model"
+        ],
+        "screens": [
+          "list_screens",
+          "read_screen",
+          "upsert_screen",
+          "delete_screen"
+        ],
+        "widgets": [
+          "upsert_widgets",
+          "delete_widgets"
+        ],
+        "persistence": [
+          "save_project"
+        ]
+      }
+    }
+  }
+}
